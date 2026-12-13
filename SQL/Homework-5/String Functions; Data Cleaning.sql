@@ -71,3 +71,49 @@ from customers;
 /* 5. Email-də "@" olmayan səhv dataları tapın. */
 
 select * from customers where email not like '%@%';
+
+
+USE RetailSalesTrainingDB;
+GO
+CREATE TABLE Cards (
+    CardID INT PRIMARY KEY,
+    CardNumber VARCHAR(25),
+    CustomerName VARCHAR(100));
+INSERT INTO Cards (CardID, CardNumber, CustomerName) VALUES
+(1, '5478123456789123', 'Ali Mammadov'),
+(2, '547812345678912', 'Leyla Qasimli'),
+(3, '54781234567891234', 'Rasim Kerimov'),
+(4, '54781234A6789123', 'Nigar Huseynova'),
+(5, '5478-1234-5678-9123', 'Elvin Abdullayev'),
+(6, '5478 1234 5678 9123', 'Sevda Memmedova'),
+(7, NULL, 'Turan Aliyev'),
+(8, 'ABCDEF1234567890', 'Kamran Ismayilov');
+GO
+
+select * from cards
+
+/* 1. Kart nömrəsinin yalnız son 4 rəqəmi görünsün:
+
+************9123 */
+
+select cardid, cardnumber, '************' + right(cardnumber,4) as MaskedCardNumber
+from cards;
+
+/* 2. Kart nömrəsinin uzunluğu 16 deyilsə, səhv kimi işarələyin. */
+
+select *,
+    case
+        when len(cardnumber) != 16 or cardnumber is null then 'Sehv'
+    else 'Duzgun'
+    end Status
+from cards;
+
+/* 3.Kart nömrəsində yalnız rəqəm olub-olmadığını yoxlayın (PATINDEX istifadə edin). */
+
+select *,
+       case
+           when cardnumber is null then 'Bos'
+           when patindex('%[^0-9]%', cardnumber) = 0 then 'Digit'
+        else 'Qarisiq'
+       end as OnlyDigits
+from Cards;
